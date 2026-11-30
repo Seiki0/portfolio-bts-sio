@@ -1,30 +1,47 @@
 (() => {
     const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
     const articleList = document.getElementById("articles-list");
+    const revealSelector = ".bento-card, .skill-card, .project-card, .info-card, .project-structure, .contact-box, .card-item, [data-reveal]";
 
     if (motionPreference.matches || !("IntersectionObserver" in window)) {
         return;
     }
 
     const observer = new IntersectionObserver((entries, currentObserver) => {
-        entries.forEach((entry) => {
-            if (!entry.isIntersecting) {
-                return;
-            }
+        const entering = entries.filter((entry) => entry.isIntersecting);
 
-            entry.target.classList.add("is-visible");
-            currentObserver.unobserve(entry.target);
+        entering.forEach((entry, index) => {
+            const element = entry.target;
+            const clearTransitionDelay = (event) => {
+                if (event.target !== element || event.propertyName !== "transform") {
+                    return;
+                }
+
+                element.style.transitionDelay = "0ms";
+                element.removeEventListener("transitionend", clearTransitionDelay);
+                element.removeEventListener("transitioncancel", clearTransitionDelay);
+            };
+
+            element.style.transitionDelay = `${Math.min(index * 80, 320)}ms`;
+            element.addEventListener("transitionend", clearTransitionDelay);
+            element.addEventListener("transitioncancel", clearTransitionDelay);
+            element.classList.add("is-visible");
+            currentObserver.unobserve(element);
         });
     }, {
         rootMargin: "0px 0px -60px 0px",
         threshold: 0.15
     });
 
-    const initialTargets = Array.from(document.querySelectorAll("[data-reveal], .card-item"));
+    const initialTargets = Array.from(document.querySelectorAll(revealSelector));
     const isInViewport = (element) => {
         const bounds = element.getBoundingClientRect();
         return bounds.top < window.innerHeight && bounds.bottom > 0;
     };
+
+    initialTargets.forEach((element) => {
+        element.classList.add("reveal-ready");
+    });
 
     initialTargets.forEach((element) => {
         if (isInViewport(element)) {
@@ -35,28 +52,30 @@
     document.documentElement.classList.add("motion-ready");
     initialTargets.forEach((element) => {
         if (!element.classList.contains("is-visible")) {
-            if (element.matches(".card-item")) {
-                element.classList.add("motion-reveal");
-            }
             observer.observe(element);
         }
     });
 
-    const observeAddedCards = (nodes) => {
+    const getTargets = (node) => {
+        const targets = [];
+        if (node.matches(revealSelector)) {
+            targets.push(node);
+        }
+        targets.push(...node.querySelectorAll(revealSelector));
+        return targets;
+    };
+
+    const observeAddedTargets = (nodes) => {
         nodes.forEach((node) => {
             if (!(node instanceof Element)) {
                 return;
             }
 
-            const cards = [];
-            if (node.matches(".card-item")) {
-                cards.push(node);
-            }
-            cards.push(...node.querySelectorAll(".card-item"));
-
-            cards.forEach((card) => {
-                card.classList.add("motion-reveal");
-                observer.observe(card);
+            getTargets(node).forEach((element) => {
+                element.classList.add("reveal-ready");
+                if (!element.classList.contains("is-visible")) {
+                    observer.observe(element);
+                }
             });
         });
     };
@@ -65,11 +84,11 @@
         ? new MutationObserver((records) => {
             records.forEach((record) => {
                 record.removedNodes.forEach((node) => {
-                    if (node instanceof Element && node.matches(".card-item")) {
-                        observer.unobserve(node);
+                    if (node instanceof Element) {
+                        getTargets(node).forEach((element) => observer.unobserve(element));
                     }
                 });
-                observeAddedCards(Array.from(record.addedNodes));
+                observeAddedTargets(Array.from(record.addedNodes));
             });
         })
         : null;
@@ -88,9 +107,9 @@
         if (listObserver) {
             listObserver.disconnect();
         }
-        document.querySelectorAll("[data-reveal], .card-item").forEach((element) => {
-            element.classList.add("is-visible");
-            element.classList.remove("motion-reveal");
+        document.querySelectorAll(revealSelector).forEach((element) => {
+            element.classList.add("reveal-ready", "is-visible");
+            element.style.transitionDelay = "0ms";
         });
     };
 

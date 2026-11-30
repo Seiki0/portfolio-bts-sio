@@ -487,13 +487,13 @@ html:not([data-theme]) .skills-grid,
 html:not([data-theme]) .projects-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1px;
+    gap: 1.25rem;
     margin-top: 2rem;
     padding: 1px;
     border: 1px solid var(--border-default);
     border-radius: 24px;
-    background: var(--border-default);
-    overflow: hidden;
+    background: transparent;
+    overflow: visible;
 }
 
 html:not([data-theme]) .info-card {
@@ -502,7 +502,7 @@ html:not([data-theme]) .info-card {
     border: 1px solid var(--border-default);
     border-radius: 16px;
     background: var(--surface-card);
-    transition: border-color 260ms var(--motion-ease), background-color 260ms var(--motion-ease), transform 260ms var(--motion-ease);
+    transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, background-color 0.2s ease;
 }
 
 html:not([data-theme]) .info-card:hover {
@@ -584,7 +584,7 @@ html:not([data-theme]) .contact-box {
     border: 1px solid var(--border-default);
     border-radius: 24px;
     background: var(--surface-card);
-    transition: border-color 260ms var(--motion-ease), background-color 260ms var(--motion-ease), transform 260ms var(--motion-ease);
+    transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, background-color 0.2s ease;
 }
 
 html:not([data-theme]) .project-structure:hover,
@@ -662,31 +662,29 @@ html:not([data-theme]) [data-reveal] {
     transform: none;
 }
 
-html.motion-ready:not([data-theme]) [data-reveal]:not(.info-card) {
-    transition: opacity 720ms var(--motion-ease), transform 720ms var(--motion-ease);
+html.motion-ready :is(.bento-card, .skill-card, .project-card, .info-card, .project-structure, .contact-box, .card-item, [data-reveal]).reveal-ready {
+    transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, background-color 0.2s ease;
 }
 
-html.motion-ready:not([data-theme]) [data-reveal]:not(.info-card):not(.is-visible) {
+html.motion-ready .reveal-ready:not(.is-visible) {
     opacity: 0;
-    transform: translateY(28px);
+    transform: translate3d(0, 24px, 0);
 }
 
-html.motion-ready:not([data-theme]) .info-card[data-reveal] > * {
-    transition: opacity 720ms var(--motion-ease), transform 720ms var(--motion-ease);
+html.motion-ready .reveal-ready.is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
 }
 
-html.motion-ready:not([data-theme]) .info-card[data-reveal]:not(.is-visible) > * {
-    opacity: 0;
-    transform: translateY(14px);
+html.motion-ready:not([data-theme]) .info-card.reveal-ready.is-visible:hover,
+html.motion-ready:not([data-theme]) .project-structure.reveal-ready.is-visible:hover,
+html.motion-ready:not([data-theme]) .contact-box.reveal-ready.is-visible:hover {
+    transform: translate3d(0, -2px, 0);
 }
 
-html.motion-ready .motion-reveal {
-    transition: opacity 720ms var(--motion-ease), transform 720ms var(--motion-ease);
-}
-
-html.motion-ready .motion-reveal:not(.is-visible) {
-    opacity: 0;
-    transform: translateY(28px);
+html.motion-ready .card-item.reveal-ready.is-visible:hover,
+html.motion-ready .card-item.reveal-ready.is-visible.selected {
+    transform: translate3d(0, -1px, 0);
 }
 
 @media (max-width: 900px) {
@@ -809,11 +807,10 @@ html.motion-ready .motion-reveal:not(.is-visible) {
     }
 
     html:not([data-theme]) [data-reveal],
-    html.motion-ready:not([data-theme]) [data-reveal],
-    html.motion-ready:not([data-theme]) .info-card[data-reveal] > *,
-    html.motion-ready .motion-reveal {
+    html.motion-ready .reveal-ready {
         opacity: 1;
         transform: none;
         transition: none;
+        transition-delay: 0ms;
     }
 }
