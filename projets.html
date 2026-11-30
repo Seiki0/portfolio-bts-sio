@@ -20,43 +20,391 @@
                 <li><a href="a-propos.html">À propos</a></li>
                 <li><a href="competences.html">Compétences</a></li>
                 <li><a class="active" href="projets.html" aria-current="page">Projets</a></li>
+                <li><a href="veille.html">Veille</a></li>
                 <li><a href="cv-contact.html">CV / Contact</a></li>
             </ul>
         </nav>
     </header>
 
-    <section class="theme-hero theme-tropical" aria-labelledby="projects-title">
+    <section class="theme-hero" aria-labelledby="projects-title">
         <div class="theme-hero__content">
             <h1 id="projects-title">Projets</h1>
-            <p class="eyebrow">Travaux pratiques</p>
-            <p class="intro">Cette section sera complétée au fil des travaux pratiques réalisés en cours.</p>
+            <p class="eyebrow">Travaux pratiques &amp; réalisations</p>
+            <p class="intro">Sélectionnez une réalisation ci-dessous pour déplier sa fiche technique détaillée (contexte, outils, architecture et difficultés résolues).</p>
         </div>
     </section>
     <main class="page-section">
-        <header class="content-header">
-            <h2>Structure d'un projet</h2>
-            <p class="eyebrow">Fiches à construire</p>
-        </header>
+        <div class="container">
+            <header class="content-header">
+                <h2>Dossiers techniques</h2>
+                <p class="eyebrow">Réalisations · Cliquez sur une case pour ouvrir le dossier</p>
+            </header>
 
-        <article class="project-structure" aria-labelledby="structure-title" data-reveal>
-            <h2 id="structure-title">Structure d'un projet</h2>
-            <dl>
-                <dt>Contexte</dt>
-                <dd>Présenter le besoin et l'environnement du projet.</dd>
-                <dt>Outils utilisés</dt>
-                <dd>Indiquer les logiciels, systèmes ou technologies mobilisés.</dd>
-                <dt>Réalisation personnelle</dt>
-                <dd>Décrire les actions réalisées et les choix effectués.</dd>
-                <dt>Difficulté rencontrée</dt>
-                <dd>Expliquer le problème rencontré et la méthode utilisée pour le résoudre.</dd>
-                <dt>Résultat</dt>
-                <dd>Présenter le résultat obtenu et les enseignements retenus.</dd>
-            </dl>
-        </article>
+            <div class="projects-selector-grid" aria-label="Sélectionner un projet">
+                <button type="button" class="project-select-card" data-project="zta" aria-haspopup="dialog" aria-controls="project-modal" aria-expanded="false">
+                    <span class="card-index" aria-hidden="true">01</span>
+                    <div class="project-card-content">
+                        <h3>Système de veille technologique Zero Trust (ZTA)</h3>
+                        <span class="project-card-domain">Cybersécurité · Automatisation</span>
+                        <span class="project-card-excerpt">Pipeline de collecte, filtrage IA et restitution d'articles ZTA avec base Supabase et interface privée.</span>
+                    </div>
+                    <span class="project-card-toggle">
+                        <span>Inspecter la fiche</span>
+                        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none">
+                            <path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                </button>
+
+                <button type="button" class="project-select-card" data-project="minecraft" aria-haspopup="dialog" aria-controls="project-modal" aria-expanded="false">
+                    <span class="card-index" aria-hidden="true">02</span>
+                    <div class="project-card-content">
+                        <h3>Administration d'un serveur Minecraft</h3>
+                        <span class="project-card-domain">Systèmes · Réseau</span>
+                        <span class="project-card-excerpt">Déploiement, configuration et gestion des fichiers d'un serveur de jeu hébergé via protocole FTP.</span>
+                    </div>
+                    <span class="project-card-toggle">
+                        <span>Inspecter la fiche</span>
+                        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none">
+                            <path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                </button>
+
+                <button type="button" class="project-select-card" data-project="logement" aria-haspopup="dialog" aria-controls="project-modal" aria-expanded="false">
+                    <span class="card-index" aria-hidden="true">03</span>
+                    <div class="project-card-content">
+                        <h3>Script de veille de logement étudiant</h3>
+                        <span class="project-card-domain">Scripting · Automatisation</span>
+                        <span class="project-card-excerpt">Script automatisé de surveillance des nouvelles annonces immobilières étudiantes en temps réel.</span>
+                    </div>
+                    <span class="project-card-toggle">
+                        <span>Inspecter la fiche</span>
+                        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none">
+                            <path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                </button>
+            </div>
+        </div>
     </main>
+
+    <div class="project-modal-backdrop" id="project-modal" hidden role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="drawer-title">
+        <article class="project-structure project-modal-card" id="project-modal-card" tabindex="-1">
+            <header class="modal-topbar">
+                <div>
+                    <h2 id="drawer-title"></h2>
+                    <p class="eyebrow" id="drawer-eyebrow"></p>
+                </div>
+                <button type="button" class="close-modal-btn" id="close-modal-btn">
+                    <span>Fermer</span>
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </header>
+
+            <section class="workflow-stage" aria-label="Architecture et flux du projet">
+                <div class="workflow-header">
+                    <span class="workflow-kicker">Architecture &amp; workflow</span>
+                    <span class="workflow-hint">Cliquez sur un nœud pour inspecter l'étape</span>
+                </div>
+                <div class="workflow-track" id="project-workflow-track" role="tablist" aria-label="Étapes du projet"></div>
+                <div class="wf-inspector" id="project-wf-inspector" aria-live="polite"></div>
+            </section>
+
+            <dl id="drawer-dl"></dl>
+
+            <div class="drawer-actions">
+                <a class="button-cream" id="open-veille-from-project" href="veille.html" hidden>
+                    Consulter la veille ZTA
+                    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none">
+                        <path d="M3.5 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+                <button type="button" class="close-modal-btn" id="close-modal-bottom">Revenir aux projets</button>
+            </div>
+        </article>
+    </div>
 
     <footer class="site-footer">
         <p>&copy; 2026 Portfolio BTS SIO SISR</p>
     </footer>
+
+    <script>
+        const PROJECT_WORKFLOW_ICONS = {
+            source: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/></svg>',
+            ai: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9zM9 1v3m6-3v3M9 20v3m6-3v3M20 9h3m-3 6h3M1 9h3m-3 6h3"/></svg>',
+            db: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>',
+            lock: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+            globe: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
+            server: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="8" rx="2"/><rect x="2" y="13" width="20" height="8" rx="2"/><path d="M6 7h.01M6 17h.01"/></svg>'
+        };
+
+        const PROJECTS_DATA = {
+            zta: {
+                eyebrow: "Réalisation 01 · Cybersécurité & automatisation",
+                title: "Système de veille technologique Zero Trust (ZTA)",
+                showVeilleButton: true,
+                workflow: [
+                    {
+                        step: "01", icon: "source", title: "Collecte sources", sub: "Flux & alertes",
+                        role: "Agrégation des publications techniques",
+                        desc: "Récupération automatisée des articles spécialisés sur l'architecture Zero Trust, l'IAM et la sécurité des postes de travail (ANSSI, CERT-FR, NIST, éditeurs).",
+                        input: "Flux RSS & bulletins cybersécurité bruts",
+                        output: "Articles normalisés prêts pour l'analyse"
+                    },
+                    {
+                        step: "02", icon: "ai", title: "Analyse & score IA", sub: "Nemotron",
+                        role: "Filtrage sémantique & synthèse",
+                        desc: "Évaluation de la pertinence par rapport au périmètre BTS SIO SISR avec attribution d'un score sur 10, extraction des tags et génération d'une synthèse structurée en Markdown.",
+                        input: "Texte brut de l'article collecté",
+                        output: "Score /10 + tags + résumé Markdown FR"
+                    },
+                    {
+                        step: "03", icon: "db", title: "Stockage Supabase", sub: "PostgreSQL + RLS",
+                        role: "Persistance & cloisonnement des données",
+                        desc: "Insertion dans la table veille_articles avec le statut initial 'a_trier'. Les politiques Row Level Security (RLS) bloquent toute lecture publique tant que l'article n'est pas validé.",
+                        input: "Objet JSON structuré (statut: pertinent)",
+                        output: "Enregistrement sécurisé en base PostgreSQL"
+                    },
+                    {
+                        step: "04", icon: "lock", title: "Triage privé", sub: "triage.html",
+                        role: "Validation humaine & notes SISR",
+                        desc: "Accessible uniquement via le Konami Code et authentification Supabase Auth. Permet de relire la synthèse, ajouter une note liée à l'alternance et basculer l'article en 'preselectionne'.",
+                        input: "Session authentifiée + relecture humaine",
+                        output: "Statut 'preselectionne' + note personnelle SISR"
+                    },
+                    {
+                        step: "05", icon: "globe", title: "Vitrine jury", sub: "veille.html",
+                        role: "Restitution publique filtrée",
+                        desc: "La page publique interroge Supabase en lecture seule (clé anon) uniquement sur les articles présélectionnés, convertit le Markdown via marked.js et le nettoie avec DOMPurify.",
+                        input: "Requête filtrée (etape_validation = preselectionne)",
+                        output: "Fiches de synthèse filtrables par tags pour l'oral"
+                    }
+                ],
+                contexte: "Automatiser la collecte, le filtrage et la synthèse d'articles techniques sur l'architecture Zero Trust (ZTA) pour l'épreuve de veille du BTS SIO SISR, afin d'éviter la surcharge d'informations et de structurer une base de connaissances exploitable.",
+                outils: "Base PostgreSQL et authentification <strong>Supabase</strong>, scoring et synthèse IA (<strong>Nemotron</strong>), interface web statique HTML5 / CSS3 / JavaScript Vanilla (<code>marked.js</code>, <code>DOMPurify</code>), hébergement <strong>GitHub Pages</strong>.",
+                realisation: "<ul><li>Modélisation de la table <code>veille_articles</code> (statuts de pertinence, étapes de validation, scores, tags, synthèses Markdown et notes SISR).</li><li>Développement d'une interface privée de présélection (<code>triage.html</code>) protégée par authentification pour valider, écarter ou annoter les articles avant publication.</li><li>Création de la vitrine publique (<code>veille.html</code>) interrogeant uniquement les articles présélectionnés pour la restitution devant le jury.</li></ul>",
+                difficultes: "<ul><li><strong>Tri du bruit informationnel :</strong> double filtrage combinant un score automatisé sur 10 et une étape de validation humaine obligatoire avant publication.</li><li><strong>Séparation accès privé / public :</strong> isolation du back-office (accessible via Konami Code) et sécurisation de la base via des politiques RLS Supabase limitant la lecture anonyme aux seuls articles validés.</li><li><strong>Rendu sécurisé du Markdown :</strong> conversion côté client avec <code>marked.js</code> couplée à une sanitisation stricte via <code>DOMPurify</code> contre les failles XSS.</li></ul>",
+                resultat: "Un pipeline de veille opérationnel transformant un flux brut d'actualités cybersécurité en fiches synthétiques structurées et annotées pour l'épreuve orale."
+            },
+            minecraft: {
+                eyebrow: "Réalisation 02 · Systèmes & réseau",
+                title: "Administration d'un serveur Minecraft",
+                showVeilleButton: false,
+                workflow: [
+                    {
+                        step: "01", icon: "server", title: "Déploiement", sub: "Environnement Java",
+                        role: "Initialisation de l'instance serveur",
+                        desc: "Installation de l'exécutable serveur, allocation de la mémoire RAM et génération de l'arborescence initiale des mondes et fichiers de configuration.",
+                        input: "Archive serveur & paramètres JVM",
+                        output: "Instance opérationnelle prête à configurer"
+                    },
+                    {
+                        step: "02", icon: "source", title: "Transfert FTP", sub: "Gestion distante",
+                        role: "Administration des fichiers et plugins",
+                        desc: "Connexion au serveur via client FTP pour organiser les répertoires, déployer les fichiers de configuration et effectuer des sauvegardes régulières avant modification.",
+                        input: "Fichiers de configuration & sauvegardes locales",
+                        output: "Arborescence distante synchronisée"
+                    },
+                    {
+                        step: "03", icon: "lock", title: "Accès & maintien", sub: "Droits & disponibilité",
+                        role: "Gestion des joueurs et stabilité",
+                        desc: "Configuration des listes d'accès (whitelist, permissions opérateurs), suivi des logs console et redémarrage contrôlé après mise à jour.",
+                        input: "Logs serveur & règles d'accès",
+                        output: "Service stable et sécurisé pour les utilisateurs"
+                    }
+                ],
+                contexte: "Mettre en place et maintenir un serveur de jeu multijoueur fonctionnel en autonomie, en assurant la gestion des configurations, des sauvegardes et des accès.",
+                outils: "Serveur dédié Java, client <strong>FTP</strong> pour le transfert de fichiers, fichiers de configuration serveur et gestion des permissions.",
+                realisation: "<ul><li>Installation, paramétrage initial et mise à jour des fichiers de configuration du serveur.</li><li>Organisation de l'arborescence et transfert sécurisé des ressources et sauvegardes via FTP.</li><li>Gestion des droits utilisateurs et maintenance de la disponibilité du service.</li></ul>",
+                difficultes: "<ul><li><strong>Intégrité des données lors des mises à jour :</strong> mise en place d'une discipline de sauvegarde préalable avant toute modification de configuration ou ajout de fichiers via FTP.</li></ul>",
+                resultat: "Première expérience concrète d'administration d'un service distant, de gestion de fichiers en réseau et de résolution d'incidents."
+            },
+            logement: {
+                eyebrow: "Réalisation 03 · Scripting & automatisation",
+                title: "Script de veille de logement étudiant",
+                showVeilleButton: false,
+                workflow: [
+                    {
+                        step: "01", icon: "source", title: "Requêtes ciblées", sub: "Collecte périodique",
+                        role: "Interrogation des plateformes d'annonces",
+                        desc: "Exécution régulière du script selon des critères définis (zone géographique, budget, surface) pour récupérer les dernières annonces publiées.",
+                        input: "Paramètres de recherche & URLs cibles",
+                        output: "Liste brute des annonces disponibles"
+                    },
+                    {
+                        step: "02", icon: "db", title: "Dédoublonnage", sub: "Comparaison d'état",
+                        role: "Détection des vraies nouveautés",
+                        desc: "Comparaison des identifiants d'annonces relevés avec l'historique déjà traité afin d'ignorer les offres déjà vues et d'isoler uniquement les nouvelles publications.",
+                        input: "Annonces collectées + historique local",
+                        output: "Nouvelles annonces inédites filtrées"
+                    },
+                    {
+                        step: "03", icon: "globe", title: "Notification", sub: "Alerte rapide",
+                        role: "Restitution immédiate",
+                        desc: "Affichage ou envoi direct des liens vers les nouveaux logements détectés pour permettre une prise de contact dès la mise en ligne.",
+                        input: "Annonces validées comme nouvelles",
+                        output: "Alerte exploitable en temps réel"
+                    }
+                ],
+                contexte: "Automatiser la surveillance des nouvelles annonces de logement étudiant afin de réagir rapidement sans avoir à rafraîchir manuellement plusieurs plateformes.",
+                outils: "Scripting automatisé (requêtes HTTP, analyse de contenu et détection de nouveautés).",
+                realisation: "<ul><li>Conception d'un script chargé d'interroger régulièrement les sources d'annonces ciblées.</li><li>Détection des nouvelles publications par comparaison avec les entrées déjà relevées.</li></ul>",
+                difficultes: "<ul><li><strong>Éviter les doublons d'alertes :</strong> stockage de l'état des annonces déjà traitées pour ne remonter que les ajouts réels.</li></ul>",
+                resultat: "Gain de temps quotidien et acquisition des réflexes d'automatisation appliqués ensuite à la veille cybersécurité."
+            }
+        };
+
+        const projectModal = document.getElementById("project-modal");
+        const modalCard = document.getElementById("project-modal-card");
+        const drawerTitle = document.getElementById("drawer-title");
+        const drawerEyebrow = document.getElementById("drawer-eyebrow");
+        const drawerDl = document.getElementById("drawer-dl");
+        const workflowTrack = document.getElementById("project-workflow-track");
+        const workflowInspector = document.getElementById("project-wf-inspector");
+        const openVeilleLink = document.getElementById("open-veille-from-project");
+        const projectCards = Array.from(document.querySelectorAll(".project-select-card"));
+        let lastTrigger = null;
+        let previousBodyOverflow = "";
+
+        function escapeProjectText(value) {
+            return String(value ?? "").replace(/[&<>"']/g, (character) => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            })[character]);
+        }
+
+        function mountProjectWorkflow(steps) {
+            workflowTrack.style.setProperty("--wf-cols", steps.length);
+            workflowTrack.innerHTML = steps.map((step, index) => {
+                const bridge = index < steps.length - 1
+                    ? '<span class="wf-bridge" aria-hidden="true"><svg width="24" height="14" viewBox="0 0 24 14" fill="none"><line class="wf-flow-line" x1="0" y1="7" x2="19" y2="7" stroke="currentColor" stroke-width="1.5"/><path d="M15 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'
+                    : "";
+                return `<button type="button" class="wf-node${index === 0 ? " is-active" : ""}" id="project-workflow-tab-${index}" role="tab" aria-selected="${index === 0}" aria-controls="${workflowInspector.id}" tabindex="${index === 0 ? "0" : "-1"}" data-step="${index}">
+                    <span class="wf-node-top"><span>${escapeProjectText(step.step)}</span>${PROJECT_WORKFLOW_ICONS[step.icon] || ""}</span>
+                    <span class="wf-node-title">${escapeProjectText(step.title)}</span>
+                    <span class="wf-node-sub">${escapeProjectText(step.sub)}</span>
+                    ${bridge}
+                </button>`;
+            }).join("");
+
+            const selectStep = (index, focus = false) => {
+                const step = steps[index];
+                const buttons = Array.from(workflowTrack.querySelectorAll(".wf-node"));
+                if (!step || !buttons[index]) return;
+
+                buttons.forEach((button, buttonIndex) => {
+                    const selected = buttonIndex === index;
+                    button.classList.toggle("is-active", selected);
+                    button.setAttribute("aria-selected", String(selected));
+                    button.tabIndex = selected ? 0 : -1;
+                });
+                if (focus) buttons[index].focus();
+
+                workflowInspector.innerHTML = `<div class="wf-inspector-head"><span>[ÉTAPE ${escapeProjectText(step.step)}/${String(steps.length).padStart(2, "0")}] ${escapeProjectText(step.title.toUpperCase())}</span><span>${escapeProjectText(step.role)}</span></div>
+                    <p class="wf-inspector-desc">${escapeProjectText(step.desc)}</p>
+                    <div class="wf-io-grid">
+                        <div><span class="wf-io-label">Entrée / Déclencheur</span><span class="wf-io-val">${escapeProjectText(step.input)}</span></div>
+                        <div><span class="wf-io-label">Sortie / Garanties</span><span class="wf-io-val">${escapeProjectText(step.output)}</span></div>
+                    </div>`;
+            };
+
+            workflowTrack.onclick = (event) => {
+                const button = event.target.closest(".wf-node");
+                if (button && workflowTrack.contains(button)) {
+                    selectStep(Number(button.dataset.step));
+                }
+            };
+            workflowTrack.onkeydown = (event) => {
+                if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+                event.preventDefault();
+                const current = Array.from(workflowTrack.querySelectorAll(".wf-node"))
+                    .findIndex((button) => button.getAttribute("aria-selected") === "true");
+                const next = event.key === "Home"
+                    ? 0
+                    : event.key === "End"
+                        ? steps.length - 1
+                        : (current + (event.key === "ArrowRight" ? 1 : -1) + steps.length) % steps.length;
+                selectStep(next, true);
+            };
+            selectStep(0);
+        }
+
+        function openProjectModal(key, trigger) {
+            const project = PROJECTS_DATA[key];
+            if (!project) {
+                console.error(`Fiche projet inconnue : ${key}`);
+                return;
+            }
+
+            lastTrigger = trigger;
+            previousBodyOverflow = document.body.style.overflow;
+            drawerTitle.textContent = project.title;
+            drawerEyebrow.textContent = project.eyebrow;
+            openVeilleLink.hidden = !project.showVeilleButton;
+            drawerDl.innerHTML = `<dt>Contexte</dt><dd>${escapeProjectText(project.contexte)}</dd>
+                <dt>Outils utilisés</dt><dd>${project.outils}</dd>
+                <dt>Réalisation personnelle</dt><dd>${project.realisation}</dd>
+                <dt>Difficultés rencontrées et solutions</dt><dd>${project.difficultes}</dd>
+                <dt>Résultat</dt><dd>${escapeProjectText(project.resultat)}</dd>`;
+            mountProjectWorkflow(project.workflow);
+            projectCards.forEach((card) => {
+                const selected = card.dataset.project === key;
+                card.classList.toggle("is-selected", selected);
+                card.setAttribute("aria-expanded", String(selected));
+            });
+
+            projectModal.hidden = false;
+            projectModal.setAttribute("aria-hidden", "false");
+            document.body.style.overflow = "hidden";
+            modalCard.scrollTop = 0;
+            document.getElementById("close-modal-btn").focus();
+        }
+
+        function closeProjectModal() {
+            if (projectModal.hidden) return;
+            projectModal.hidden = true;
+            projectModal.setAttribute("aria-hidden", "true");
+            document.body.style.overflow = previousBodyOverflow;
+            projectCards.forEach((card) => {
+                card.classList.remove("is-selected");
+                card.setAttribute("aria-expanded", "false");
+            });
+            if (lastTrigger && lastTrigger.isConnected) lastTrigger.focus();
+            lastTrigger = null;
+        }
+
+        projectCards.forEach((card) => {
+            card.addEventListener("click", () => openProjectModal(card.dataset.project, card));
+        });
+        document.getElementById("close-modal-btn").addEventListener("click", closeProjectModal);
+        document.getElementById("close-modal-bottom").addEventListener("click", closeProjectModal);
+        projectModal.addEventListener("click", (event) => {
+            if (event.target === projectModal) closeProjectModal();
+        });
+        document.addEventListener("keydown", (event) => {
+            if (projectModal.hidden) return;
+            if (event.key === "Escape") {
+                closeProjectModal();
+                return;
+            }
+            if (event.key !== "Tab") return;
+
+            const focusable = Array.from(projectModal.querySelectorAll('button:not([disabled]):not([tabindex="-1"]), a[href]:not([hidden])'));
+            if (!focusable.length) return;
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first.focus();
+            }
+        });
+    </script>
 </body>
 </html>

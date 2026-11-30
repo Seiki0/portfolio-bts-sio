@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Veille technologique sur l'architecture Zero Trust et synthèses d'articles présélectionnés">
+    <title>Veille Zero Trust | Portfolio BTS SIO SISR</title>
+    <link rel="preload" href="assets/fonts/bebas-neue-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js" defer></script>
+    <script src="portfolio-motion.js" defer></script>
+</head>
+<body id="top">
+    <header class="site-header">
+        <a class="logo" href="index.html">Portfolio <span>BTS SIO SISR</span></a>
+        <nav aria-label="Navigation principale">
+            <ul class="nav-list">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="a-propos.html">À propos</a></li>
+                <li><a href="competences.html">Compétences</a></li>
+                <li><a href="projets.html">Projets</a></li>
+                <li><a class="active" href="veille.html" aria-current="page">Veille</a></li>
+                <li><a href="cv-contact.html">CV / Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="theme-hero" aria-labelledby="veille-title">
+        <div class="theme-hero__content">
+            <h1 id="veille-title">Architecture Zero Trust</h1>
+            <p class="eyebrow">Veille technologique · BTS SIO SISR</p>
+            <p class="intro">Comment sécuriser les infrastructures hybrides et les postes de travail face à l'obsolescence du modèle périmétrique traditionnel ? Synthèse des articles présélectionnés et analyse appliquée au contexte système et réseau.</p>
+        </div>
+    </section>
+
+    <section class="pipeline-showcase" aria-labelledby="pipeline-title">
+        <canvas id="zta-particles" class="particles-canvas" aria-hidden="true"></canvas>
+        <div class="container">
+            <div class="pipeline-hero-grid">
+                <div>
+                    <h2 class="pipeline-title" id="pipeline-title">De la collecte brute à la <span>restitution jury</span></h2>
+                    <p class="eyebrow pipeline-kicker">Architecture du système de veille · Pipeline automatisé</p>
+                </div>
+                <div>
+                    <p class="pipeline-lead">Plutôt qu'une veille manuelle dispersée, j'ai conçu une chaîne de traitement complète : collecte ciblée, scoring sémantique par IA, stockage sécurisé sous PostgreSQL et validation humaine avant publication.</p>
+                    <div class="contrast-pills" aria-label="Caractéristiques du pipeline">
+                        <span class="contrast-pill">5 étapes intégrées</span>
+                        <span class="contrast-pill">Scoring Nemotron /10</span>
+                        <span class="contrast-pill">Supabase RLS + DOMPurify</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="workflow-stage">
+                <div class="workflow-header">
+                    <span class="workflow-kicker">Workflow interactif de bout en bout</span>
+                    <span class="workflow-hint">Cliquez sur chaque étape pour inspecter le flux technique</span>
+                </div>
+                <div class="workflow-track" id="veille-workflow-track" role="tablist" aria-label="Étapes du pipeline Zero Trust"></div>
+                <div class="wf-inspector" id="veille-wf-inspector" aria-live="polite"></div>
+            </div>
+        </div>
+    </section>
+
+    <main class="page-section" id="veille-synthese">
+        <div class="container">
+            <header class="content-header">
+                <h2>Points clés à retenir</h2>
+                <p class="eyebrow">Synthèse globale</p>
+            </header>
+
+            <div class="bento-3">
+                <article class="info-card">
+                    <span class="card-index" aria-hidden="true">01</span>
+                    <div class="icon-box" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            <path d="m9 12 2 2 4-4"/>
+                        </svg>
+                    </div>
+                    <h3>Vérification explicite</h3>
+                    <p>Ne jamais accorder de confiance implicite basée sur l'appartenance au réseau local : chaque requête est authentifiée et autorisée selon l'identité, l'état du poste et le contexte.</p>
+                </article>
+
+                <article class="info-card">
+                    <span class="card-index" aria-hidden="true">02</span>
+                    <div class="icon-box" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="11" width="18" height="11" rx="2"/>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                        </svg>
+                    </div>
+                    <h3>Moindre privilège</h3>
+                    <p>Limiter strictement les droits d'accès (JIT/JEA) aux ressources nécessaires pour la tâche en cours afin de réduire la surface d'attaque en cas de compromission d'un compte.</p>
+                </article>
+
+                <article class="info-card">
+                    <span class="card-index" aria-hidden="true">03</span>
+                    <div class="icon-box" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="3"/>
+                            <path d="M3 12h6m6 0h6M12 3v6m0 6v6"/>
+                        </svg>
+                    </div>
+                    <h3>Micro-segmentation</h3>
+                    <p>Cloisonner les flux internes et surveiller la télémétrie en continu pour bloquer tout mouvement latéral au sein du système d'information.</p>
+                </article>
+            </div>
+
+            <header class="content-header">
+                <h2>Articles présélectionnés</h2>
+                <p class="eyebrow">Sélection validée · Alimentée depuis Supabase</p>
+            </header>
+
+            <div class="filter-bar" id="article-filters" role="group" aria-label="Filtrer par thématique"></div>
+            <p class="article-state" id="articles-state" role="status">Chargement des articles présélectionnés…</p>
+            <div class="articles-stack" id="articles-container" aria-live="polite" aria-busy="true"></div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Portfolio BTS SIO SISR</p>
+    </footer>
+
+    <script>
+        const SUPABASE_CONFIG = {
+            url: "https://kcgzjosprmzuvzknoijw.supabase.co",
+            anonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtjZ3pqb3Nwcm16dXZ6a25vaWp3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUyOTQ0ODcsImV4cCI6MjExMDg3MDQ4N30.GpaPpFU38k-apeRSUUdwcYhaTn82zrI-1p99OBiR4Pg"
+        };
+
+        const WORKFLOW_ICONS = {
+            source: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/></svg>',
+            ai: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9zM9 1v3m6-3v3M9 20v3m6-3v3M20 9h3m-3 6h3M1 9h3m-3 6h3"/></svg>',
+            db: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>',
+            lock: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+            globe: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>'
+        };
+
+        const ZTA_WORKFLOW = [
+            {
+                step: "01",
+                icon: "source",
+                title: "Collecte sources",
+                sub: "Flux & alertes",
+                role: "Agrégation des publications techniques",
+                desc: "Récupération automatisée des articles spécialisés sur l'architecture Zero Trust, l'IAM et la sécurité des postes de travail (ANSSI, CERT-FR, NIST, éditeurs).",
+                input: "Flux RSS & bulletins cybersécurité bruts",
+                output: "Articles normalisés prêts pour l'analyse"
+            },
+            {
+                step: "02",
+                icon: "ai",
+                title: "Analyse & score IA",
+                sub: "Nemotron",
+                role: "Filtrage sémantique & synthèse",
+                desc: "Évaluation de la pertinence par rapport au périmètre BTS SIO SISR avec attribution d'un score sur 10, extraction des tags et génération d'une synthèse structurée en Markdown.",
+                input: "Texte brut de l'article collecté",
+                output: "Score /10 + tags + résumé Markdown FR"
+            },
+            {
+                step: "03",
+                icon: "db",
+                title: "Stockage Supabase",
+                sub: "PostgreSQL + RLS",
+                role: "Persistance & cloisonnement des données",
+                desc: "Insertion dans la table veille_articles avec le statut initial 'a_trier'. Les politiques Row Level Security (RLS) bloquent toute lecture publique tant que l'article n'est pas validé.",
+                input: "Objet JSON structuré (statut: pertinent)",
+                output: "Enregistrement sécurisé en base PostgreSQL"
+            },
+            {
+                step: "04",
+                icon: "lock",
+                title: "Triage privé",
+                sub: "triage.html",
+                role: "Validation humaine & notes SISR",
+                desc: "Accessible uniquement via le Konami Code et authentification Supabase Auth. Permet de relire la synthèse, ajouter une note liée à l'alternance et basculer l'article en 'preselectionne'.",
+                input: "Session authentifiée + relecture humaine",
+                output: "Statut 'preselectionne' + note personnelle SISR"
+            },
+            {
+                step: "05",
+                icon: "globe",
+                title: "Vitrine jury",
+                sub: "veille.html",
+                role: "Restitution publique filtrée",
+                desc: "La page publique interroge Supabase en lecture seule (clé anon) uniquement sur les articles présélectionnés, convertit le Markdown via marked.js et le nettoie avec DOMPurify.",
+                input: "Requête filtrée (etape_validation = preselectionne)",
+                output: "Fiches de synthèse filtrables par tags pour l'oral"
+            }
+        ];
+
+        function escapeHtml(value) {
+            return String(value ?? "").replace(/[&<>"']/g, (character) => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            })[character]);
+        }
+
+        function mountWorkflow(track, inspector, steps) {
+            if (!track || !inspector || !steps.length) {
+                return;
+            }
+
+            track.style.setProperty("--wf-cols", steps.length);
+            track.innerHTML = steps.map((step, index) => {
+                const bridge = index < steps.length - 1
+                    ? '<span class="wf-bridge" aria-hidden="true"><svg width="24" height="14" viewBox="0 0 24 14" fill="none"><line class="wf-flow-line" x1="0" y1="7" x2="19" y2="7" stroke="currentColor" stroke-width="1.5"/><path d="M15 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'
+                    : "";
+                return `<button type="button" class="wf-node${index === 0 ? " is-active" : ""}" id="${track.id}-tab-${index}" role="tab" aria-selected="${index === 0}" aria-controls="${inspector.id}" tabindex="${index === 0 ? "0" : "-1"}" data-step="${index}">
+                    <span class="wf-node-top"><span>${escapeHtml(step.step)}</span>${WORKFLOW_ICONS[step.icon] || ""}</span>
+                    <span class="wf-node-title">${escapeHtml(step.title)}</span>
+                    <span class="wf-node-sub">${escapeHtml(step.sub)}</span>
+                    ${bridge}
+                </button>`;
+            }).join("");
+
+            const selectStep = (index, focus = false) => {
+                const step = steps[index];
+                const buttons = Array.from(track.querySelectorAll(".wf-node"));
+                if (!step || !buttons[index]) {
+                    return;
+                }
+
+                buttons.forEach((button, buttonIndex) => {
+                    const selected = buttonIndex === index;
+                    button.classList.toggle("is-active", selected);
+                    button.setAttribute("aria-selected", String(selected));
+                    button.tabIndex = selected ? 0 : -1;
+                });
+
+                if (focus) {
+                    buttons[index].focus();
+                }
+                inspector.innerHTML = `<div class="wf-inspector-head"><span>[ÉTAPE ${escapeHtml(step.step)}/${String(steps.length).padStart(2, "0")}] ${escapeHtml(step.title.toUpperCase())}</span><span>${escapeHtml(step.role)}</span></div>
+                    <p class="wf-inspector-desc">${escapeHtml(step.desc)}</p>
+                    <div class="wf-io-grid">
+                        <div><span class="wf-io-label">Entrée / Déclencheur</span><span class="wf-io-val">${escapeHtml(step.input)}</span></div>
+                        <div><span class="wf-io-label">Sortie / Garanties</span><span class="wf-io-val">${escapeHtml(step.output)}</span></div>
+                    </div>`;
+            };
+
+            track.onclick = (event) => {
+                const button = event.target.closest(".wf-node");
+                if (button && track.contains(button)) {
+                    selectStep(Number(button.dataset.step));
+                }
+            };
+            track.onkeydown = (event) => {
+                if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) {
+                    return;
+                }
+                event.preventDefault();
+                const buttons = Array.from(track.querySelectorAll(".wf-node"));
+                const current = buttons.findIndex((button) => button.getAttribute("aria-selected") === "true");
+                const next = event.key === "Home"
+                    ? 0
+                    : event.key === "End"
+                        ? steps.length - 1
+                        : (current + (event.key === "ArrowRight" ? 1 : -1) + steps.length) % steps.length;
+                selectStep(next, true);
+            };
+            selectStep(0);
+        }
+
+        const workflowTrack = document.getElementById("veille-workflow-track");
+        const workflowInspector = document.getElementById("veille-wf-inspector");
+
+        const filterBar = document.getElementById("article-filters");
+        const articlesContainer = document.getElementById("articles-container");
+        const articlesState = document.getElementById("articles-state");
+        let allArticles = [];
+        let activeTag = "all";
+
+        function getArticleTags(tags) {
+            const values = Array.isArray(tags)
+                ? tags
+                : typeof tags === "string"
+                    ? tags.split(/[,\n;]+/)
+                    : [];
+            return Array.from(new Set(values.map((tag) => String(tag).trim()).filter(Boolean)));
+        }
+
+        function renderFilters() {
+            const tags = Array.from(new Set(allArticles.flatMap((article) => getArticleTags(article.tags))));
+            const filters = [{ value: "all", label: `Tous les articles (${allArticles.length})` }]
+                .concat(tags.map((tag) => ({ value: tag, label: tag })));
+
+            filterBar.replaceChildren(...filters.map(({ value, label }) => {
+                const button = document.createElement("button");
+                button.type = "button";
+                button.className = `tag-filter${activeTag === value ? " active" : ""}`;
+                button.dataset.tag = value;
+                button.setAttribute("aria-pressed", String(activeTag === value));
+                button.textContent = label;
+                return button;
+            }));
+        }
+
+        function safeSourceUrl(value) {
+            if (typeof value !== "string" || !value.trim()) {
+                return "";
+            }
+            try {
+                const url = new URL(value, window.location.href);
+                return ["http:", "https:"].includes(url.protocol) ? url.href : "";
+            } catch (error) {
+                return "";
+            }
+        }
+
+        function renderArticles() {
+            const filtered = activeTag === "all"
+                ? allArticles
+                : allArticles.filter((article) => getArticleTags(article.tags).includes(activeTag));
+
+            articlesContainer.innerHTML = filtered.map((article) => {
+                const tags = getArticleTags(article.tags);
+                const numericScore = article.score_final !== null && article.score_final !== undefined && article.score_final !== ""
+                    ? Number(article.score_final)
+                    : NaN;
+                const score = Number.isFinite(numericScore) ? numericScore : "—";
+                const analyzedAt = article.analyzed_at ? Date.parse(article.analyzed_at) : NaN;
+                const date = Number.isFinite(analyzedAt)
+                    ? new Date(analyzedAt).toLocaleDateString("fr-FR")
+                    : "";
+                const markdown = article.article_redige_md || article.resume_fr || "";
+                const summary = markdown && window.marked && window.DOMPurify
+                    ? window.DOMPurify.sanitize(window.marked.parse(markdown))
+                    : "<p>Synthèse non renseignée.</p>";
+                const note = typeof article.notes_perso === "string" ? article.notes_perso.trim() : "";
+                const sourceUrl = safeSourceUrl(article.url);
+                const sourceLink = sourceUrl
+                    ? `<a class="source-link" href="${escapeHtml(sourceUrl)}" target="_blank" rel="noopener noreferrer">Consulter la source originale <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M3.5 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`
+                    : '<span class="source-missing">Adresse source indisponible.</span>';
+
+                return `<article class="article-card" role="listitem">
+                    <div class="article-meta">
+                        <span>${escapeHtml(article.source || "Source")}${date ? ` · ${escapeHtml(date)}` : ""}</span>
+                        <span class="score-pill">Pertinence ${escapeHtml(score)}/10 · Validé</span>
+                    </div>
+                    <h3>${escapeHtml(article.titre || "Article sans titre")}</h3>
+                    <div class="article-tags">${tags.map((tag) => `<span class="pill-tag">${escapeHtml(tag)}</span>`).join("")}</div>
+                    <div class="article-summary">${summary}</div>
+                    ${note ? `<aside class="sisr-note"><span class="sisr-note-label">Note personnelle · Lien alternance SISR</span><p>${escapeHtml(note)}</p></aside>` : ""}
+                    ${sourceLink}
+                </article>`;
+            }).join("");
+            articlesContainer.setAttribute("aria-busy", "false");
+            articlesState.hidden = filtered.length > 0;
+            if (!filtered.length) {
+                articlesState.textContent = allArticles.length
+                    ? "Aucun article ne correspond à ce filtre."
+                    : "Aucun article présélectionné pour le moment.";
+                articlesState.hidden = false;
+            }
+        }
+
+        filterBar.addEventListener("click", (event) => {
+            const button = event.target.closest(".tag-filter");
+            if (!button || !filterBar.contains(button)) {
+                return;
+            }
+            activeTag = button.dataset.tag;
+            renderFilters();
+            renderArticles();
+        });
+
+        function showArticleError(message) {
+            articlesContainer.replaceChildren();
+            articlesContainer.setAttribute("aria-busy", "false");
+            articlesState.textContent = message;
+            articlesState.hidden = false;
+        }
+
+        async function loadArticles() {
+            if (!window.supabase || !window.marked || !window.DOMPurify) {
+                console.error("La bibliothèque Supabase, marked ou DOMPurify est indisponible.");
+                showArticleError("Le chargement de la veille est indisponible. Réessayez plus tard.");
+                return;
+            }
+
+            try {
+                const client = window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey);
+                const { data, error } = await client
+                    .from("veille_articles")
+                    .select("id, titre, source, url, score_final, tags, resume_fr, article_redige_md, notes_perso, analyzed_at")
+                    .eq("statut", "pertinent")
+                    .eq("etape_validation", "preselectionne")
+                    .order("analyzed_at", { ascending: false });
+
+                if (error) {
+                    console.error("Échec du chargement des articles présélectionnés.", error);
+                    showArticleError("Impossible de charger les articles. Vérifiez votre connexion puis réessayez.");
+                    return;
+                }
+
+                allArticles = Array.isArray(data) ? data : [];
+                renderFilters();
+                renderArticles();
+            } catch (error) {
+                console.error("Échec inattendu du chargement de la veille.", error);
+                showArticleError("Impossible de charger les articles. Vérifiez votre connexion puis réessayez.");
+            }
+        }
+
+        function initializeParticleField() {
+            const canvas = document.getElementById("zta-particles");
+            const context = canvas && canvas.getContext("2d");
+            if (!canvas || !context || !canvas.parentElement) {
+                return;
+            }
+
+            const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+            const pointer = { x: -9999, y: -9999 };
+            let width = 0;
+            let height = 0;
+            let particles = [];
+            let animationFrame = null;
+
+            function resize() {
+                const bounds = canvas.parentElement.getBoundingClientRect();
+                const ratio = Math.min(window.devicePixelRatio || 1, 2);
+                width = bounds.width;
+                height = bounds.height;
+                canvas.width = Math.round(width * ratio);
+                canvas.height = Math.round(height * ratio);
+                context.setTransform(ratio, 0, 0, ratio, 0, 0);
+                const count = Math.min(54, Math.max(22, Math.floor((width * height) / 18000)));
+                particles = Array.from({ length: count }, (_, index) => ({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    vx: (Math.random() - 0.5) * 0.35,
+                    vy: (Math.random() - 0.5) * 0.35,
+                    radius: index % 5 === 0 ? 2.1 : 1.3,
+                    accent: index % 4 === 0
+                }));
+                draw();
+            }
+
+            function draw() {
+                context.clearRect(0, 0, width, height);
+                particles.forEach((particle, index) => {
+                    for (let nextIndex = index + 1; nextIndex < particles.length; nextIndex += 1) {
+                        const next = particles[nextIndex];
+                        const distance = Math.hypot(particle.x - next.x, particle.y - next.y);
+                        if (distance < 135) {
+                            context.strokeStyle = `rgba(94, 179, 255, ${((1 - distance / 135) * 0.18).toFixed(3)})`;
+                            context.lineWidth = 0.75;
+                            context.beginPath();
+                            context.moveTo(particle.x, particle.y);
+                            context.lineTo(next.x, next.y);
+                            context.stroke();
+                        }
+                    }
+
+                    const pointerDistance = Math.hypot(particle.x - pointer.x, particle.y - pointer.y);
+                    if (!motionPreference.matches && pointerDistance < 170) {
+                        context.strokeStyle = `rgba(240, 235, 227, ${((1 - pointerDistance / 170) * 0.35).toFixed(3)})`;
+                        context.lineWidth = 0.9;
+                        context.beginPath();
+                        context.moveTo(particle.x, particle.y);
+                        context.lineTo(pointer.x, pointer.y);
+                        context.stroke();
+                    }
+
+                    context.fillStyle = particle.accent ? "rgba(94, 179, 255, 0.75)" : "rgba(240, 235, 227, 0.45)";
+                    context.beginPath();
+                    context.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+                    context.fill();
+                });
+            }
+
+            function animate() {
+                if (motionPreference.matches) {
+                    animationFrame = null;
+                    draw();
+                    return;
+                }
+                particles.forEach((particle) => {
+                    particle.x += particle.vx;
+                    particle.y += particle.vy;
+                    if (particle.x < 0 || particle.x > width) particle.vx *= -1;
+                    if (particle.y < 0 || particle.y > height) particle.vy *= -1;
+                });
+                draw();
+                animationFrame = window.requestAnimationFrame(animate);
+            }
+
+            function updateMotion() {
+                if (motionPreference.matches) {
+                    if (animationFrame !== null) {
+                        window.cancelAnimationFrame(animationFrame);
+                        animationFrame = null;
+                    }
+                    draw();
+                } else if (animationFrame === null) {
+                    animationFrame = window.requestAnimationFrame(animate);
+                }
+            }
+
+            canvas.parentElement.addEventListener("mousemove", (event) => {
+                if (motionPreference.matches) return;
+                const bounds = canvas.getBoundingClientRect();
+                pointer.x = event.clientX - bounds.left;
+                pointer.y = event.clientY - bounds.top;
+            });
+            canvas.parentElement.addEventListener("mouseleave", () => {
+                pointer.x = -9999;
+                pointer.y = -9999;
+            });
+            window.addEventListener("resize", resize);
+            if (typeof motionPreference.addEventListener === "function") {
+                motionPreference.addEventListener("change", updateMotion);
+            } else if (typeof motionPreference.addListener === "function") {
+                motionPreference.addListener(updateMotion);
+            }
+            resize();
+            updateMotion();
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            mountWorkflow(workflowTrack, workflowInspector, ZTA_WORKFLOW);
+            loadArticles();
+            initializeParticleField();
+        }, { once: true });
+    </script>
+</body>
+</html>

@@ -20,6 +20,7 @@
                 <li><a href="a-propos.html">À propos</a></li>
                 <li><a href="competences.html">Compétences</a></li>
                 <li><a href="projets.html">Projets</a></li>
+                <li><a href="veille.html">Veille</a></li>
                 <li><a class="active" href="cv-contact.html" aria-current="page">CV / Contact</a></li>
             </ul>
         </nav>
@@ -40,14 +41,41 @@
 
         <article class="contact-box" aria-labelledby="cv-title" data-reveal>
             <h2 id="cv-title">Mon CV</h2>
-            <a class="button" href="cv.pdf" download>Télécharger le CV (PDF)</a>
+            <a class="button" href="CV.pdf" download target="_blank" rel="noopener">Télécharger le CV (PDF)</a>
             <h2>Adresse mail</h2>
-            <p><a href="mailto:mohammed.saoudi@my-digital-school.org">prenom.nom@example.com</a></p>
+            <div class="contact-email-row">
+                <a id="contact-email" href="mailto:mohammed.saoudi@my-digital-school.org">mohammed.saoudi@my-digital-school.org</a>
+                <button class="button button-secondary" id="copy-email-button" type="button">Copier l'e-mail</button>
+            </div>
+            <p class="copy-feedback" id="copy-email-feedback" role="status" aria-live="polite"></p>
         </article>
     </main>
 
     <footer class="site-footer">
         <p>&copy; 2026 Portfolio BTS SIO SISR</p>
     </footer>
+    <script>
+        const copyEmailButton = document.getElementById("copy-email-button");
+        const emailAddress = document.getElementById("contact-email");
+        const copyFeedback = document.getElementById("copy-email-feedback");
+        let feedbackTimeout;
+
+        copyEmailButton.addEventListener("click", async () => {
+            window.clearTimeout(feedbackTimeout);
+            try {
+                if (!navigator.clipboard || typeof navigator.clipboard.writeText !== "function") {
+                    throw new Error("Clipboard API unavailable");
+                }
+                await navigator.clipboard.writeText("mohammed.saoudi@my-digital-school.org");
+                copyFeedback.textContent = "Copié";
+            } catch (error) {
+                console.error("La copie de l'adresse e-mail a échoué.", error);
+                copyFeedback.textContent = "Impossible de copier l'e-mail.";
+            }
+            feedbackTimeout = window.setTimeout(() => {
+                copyFeedback.textContent = "";
+            }, 2500);
+        });
+    </script>
 </body>
 </html>

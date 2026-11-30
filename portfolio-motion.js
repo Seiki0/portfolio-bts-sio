@@ -1,4 +1,95 @@
 (() => {
+    const sequence = [
+        "ArrowUp",
+        "ArrowUp",
+        "ArrowDown",
+        "ArrowDown",
+        "ArrowLeft",
+        "ArrowRight",
+        "ArrowLeft",
+        "ArrowRight",
+        "b",
+        "a"
+    ];
+    const keyLabels = {
+        ArrowUp: "↑",
+        ArrowDown: "↓",
+        ArrowLeft: "←",
+        ArrowRight: "→",
+        b: "B",
+        a: "A"
+    };
+    const hud = document.createElement("div");
+    hud.className = "konami-hud";
+    hud.setAttribute("role", "status");
+    hud.setAttribute("aria-live", "polite");
+    hud.setAttribute("aria-atomic", "true");
+    document.body.appendChild(hud);
+
+    let position = 0;
+    let resetTimer = null;
+
+    const reset = () => {
+        position = 0;
+        hud.classList.remove("visible");
+        hud.replaceChildren();
+        if (resetTimer !== null) {
+            window.clearTimeout(resetTimer);
+            resetTimer = null;
+        }
+    };
+
+    const showProgress = () => {
+        const label = document.createElement("span");
+        label.textContent = "Accès veille";
+        const keys = sequence.slice(0, position).map((key) => {
+            const keyNode = document.createElement("span");
+            keyNode.className = "konami-key";
+            keyNode.textContent = keyLabels[key];
+            return keyNode;
+        });
+        hud.replaceChildren(label, ...keys);
+        hud.setAttribute("aria-label", `Progression du code Konami : ${position} sur ${sequence.length}`);
+        hud.classList.add("visible");
+
+        if (resetTimer !== null) {
+            window.clearTimeout(resetTimer);
+        }
+        resetTimer = window.setTimeout(reset, 2500);
+    };
+
+    window.addEventListener("keydown", (event) => {
+        if (event.repeat || (event.target instanceof Element && event.target.closest("input, textarea, [contenteditable='true']"))) {
+            return;
+        }
+
+        const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
+        if (key !== sequence[position]) {
+            position = key === sequence[0] ? 1 : 0;
+            if (position === 0) {
+                reset();
+            } else {
+                showProgress();
+            }
+            return;
+        }
+
+        if (key.startsWith("Arrow")) {
+            event.preventDefault();
+        }
+        position += 1;
+        if (position === sequence.length) {
+            if (resetTimer !== null) {
+                window.clearTimeout(resetTimer);
+            }
+            window.location.href = "triage.html";
+            return;
+        }
+        showProgress();
+    });
+})();
+
+(() => {
     const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
     const articleList = document.getElementById("articles-list");
     const revealSelector = ".bento-card, .skill-card, .project-card, .info-card, .project-structure, .contact-box, .card-item, [data-reveal]";
