@@ -5,7 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Portfolio étudiant en BTS SIO SISR">
     <title>Accueil | Portfolio BTS SIO SISR</title>
+    <link rel="preload" href="assets/fonts/bebas-neue-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="styles.css">
+    <script src="portfolio-motion.js" defer></script>
 </head>
 <body>
     <header class="site-header">
@@ -21,26 +24,29 @@
         </nav>
     </header>
 
-    <section class="theme-hero theme-sakura" aria-labelledby="home-title">
-        <svg class="theme-hero__art" viewBox="0 0 1200 360" preserveAspectRatio="none" aria-hidden="true">
-            <defs><linearGradient id="sakuraFade" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#7d4b50" stop-opacity="0.9"/><stop offset="1" stop-color="#7d4b50" stop-opacity="0"/></linearGradient></defs>
-            <path d="M0 0 C110 35 160 75 245 155 S330 260 390 360 M1200 0 C1090 35 1035 90 960 170 S875 275 820 360" fill="none" stroke="url(#sakuraFade)" stroke-width="9"/>
-            <g fill="#e58da0" opacity="0.9"><circle cx="85" cy="55" r="12"/><circle cx="145" cy="88" r="9"/><circle cx="214" cy="125" r="13"/><circle cx="1040" cy="72" r="11"/><circle cx="980" cy="115" r="9"/><circle cx="910" cy="158" r="13"/></g>
-            <g fill="#fff4f5" opacity="0.95"><circle cx="48" cy="26" r="7"/><circle cx="177" cy="71" r="7"/><circle cx="1100" cy="38" r="8"/><circle cx="950" cy="88" r="7"/></g>
-        </svg>
-        <div class="theme-hero__content">
-            <p class="eyebrow">Étudiant en informatique</p>
-            <h1 id="home-title">Portfolio BTS SIO SISR</h1>
-            <p class="intro">Bienvenue dans mon portfolio. Découvrez mon parcours, mes compétences et les projets qui construisent progressivement mon expérience dans les systèmes et les réseaux.</p>
-            <a class="button" href="a-propos.html">Découvrir mon parcours</a>
-        </div>
-    </section>
     <main>
-        <section class="page-section">
+        <section class="theme-hero home-matrix" aria-labelledby="home-title">
+            <div class="theme-hero__content">
+                <h1 id="home-title">Portfolio BTS SIO SISR</h1>
+                <div class="home-introduction">
+                    <p class="home-role">Étudiant en informatique</p>
+                    <p class="intro">Bienvenue dans mon portfolio. Découvrez mon parcours, mes compétences et les projets qui construisent progressivement mon expérience dans les systèmes et les réseaux.</p>
+                    <a class="button" href="a-propos.html">
+                        Découvrir mon parcours
+                        <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
+                            <path d="M3.5 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+        <section class="page-section home-followup">
             <header class="content-header">
-                <p class="eyebrow">Un parcours en construction</p>
                 <h2>Des systèmes aux réseaux</h2>
-                <p>Explorez les différentes pages pour suivre les apprentissages, les projets personnels et les travaux pratiques.</p>
+                <div class="section-summary">
+                    <p class="section-lead">Un parcours en construction</p>
+                    <p>Explorez les différentes pages pour suivre les apprentissages, les projets personnels et les travaux pratiques.</p>
+                </div>
             </header>
         </section>
     </main>
