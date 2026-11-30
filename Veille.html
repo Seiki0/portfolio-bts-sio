@@ -1,66 +1,463 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Veille Technologique — Zero Trust Architecture (ZTA)</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veille ZTA — Interface de présélection</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
+  <style>
+    :root[data-theme="dark"] {
+      --bg: #0d0f12;
+      --surface: #15181e;
+      --surface-hover: #1c2028;
+      --border: #262b36;
+      --text: #e6e8ec;
+      --text-muted: #8b949e;
+      --accent: #f0f3f6;
+      --accent-fg: #0d0f12;
+      --badge-bg: #1f242e;
+      --ok: #3fb950;
+      --danger: #f85149;
+    }
+
+    :root[data-theme="light"] {
+      --bg: #ffffff;
+      --surface: #f7f7f5;
+      --surface-hover: #efefe9;
+      --border: #e5e5e2;
+      --text: #1f1f1f;
+      --text-muted: #6b6b6b;
+      --accent: #1f1f1f;
+      --accent-fg: #ffffff;
+      --badge-bg: #ebebea;
+      --ok: #1a7f37;
+      --danger: #cf222e;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .auth-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 380px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 28px;
+    }
+    .auth-card h1 { font-size: 18px; margin: 0 0 6px 0; }
+    .auth-card p { font-size: 13px; color: var(--text-muted); margin: 0 0 20px 0; }
+
+    label { display: block; font-size: 12px; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; }
+    input[type="email"], input[type="password"], textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+    }
+    input:focus, textarea:focus { border-color: var(--text-muted); }
+    .field { margin-bottom: 14px; }
+
+    button {
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      border-radius: 6px;
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    button:hover { background: var(--surface-hover); }
+    button.primary {
+      background: var(--accent);
+      color: var(--accent-fg);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+    button.ok { border-color: var(--ok); color: var(--ok); }
+    button.danger { border-color: var(--danger); color: var(--danger); }
+
+    .topbar {
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      background: var(--bg);
+      z-index: 10;
+    }
+    .topbar-title { font-size: 16px; font-weight: 700; }
+    .topbar-actions { display: flex; gap: 8px; align-items: center; }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 20px 24px 60px 24px; }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+      overflow-x: auto;
+    }
+    .tab { background: transparent; border: 1px solid transparent; color: var(--text-muted); padding: 6px 12px; }
+    .tab.active { background: var(--surface); border-color: var(--border); color: var(--text); font-weight: 600; }
+    .count {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      background: var(--badge-bg);
+      padding: 2px 6px;
+      border-radius: 99px;
+    }
+
+    .grid { display: grid; grid-template-columns: 360px 1fr; gap: 20px; align-items: start; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+
+    .list { display: flex; flex-direction: column; gap: 10px; }
+    .card-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      cursor: pointer;
+    }
+    .card-item:hover, .card-item.selected { border-color: var(--text-muted); background: var(--surface-hover); }
+    .meta {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+    .card-title { font-size: 14px; font-weight: 600; margin: 0 0 6px 0; line-height: 1.4; }
+    .tags { font-size: 11px; color: var(--text-muted); }
+
+    .detail { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 26px; }
+    .detail-header { border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 20px; }
+    .detail-header h2 { margin: 8px 0 10px 0; font-size: 20px; line-height: 1.35; }
+    .detail-links a { font-size: 13px; color: var(--text-muted); text-decoration: underline; }
+
+    .markdown-body h2 {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin: 22px 0 8px 0;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 4px;
+    }
+    .markdown-body p { margin: 8px 0; font-size: 14.5px; }
+    .markdown-body ul { padding-left: 20px; margin: 8px 0; font-size: 14.5px; }
+    .markdown-body li { margin-bottom: 6px; }
+
+    .notes-box { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--border); }
+    .action-bar { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; }
+    .action-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .status-toast { font-size: 12px; color: var(--ok); font-family: monospace; }
+    .hidden { display: none !important; }
+  </style>
 </head>
 <body>
 
-    <header class="site-header">
-        <a href="index.html" class="logo">
-            Mohammed
-            <span>BTS SIO — Option SISR</span>
-        </a>
-        <nav>
-            <ul class="nav-list">
-                <li><a href="index.html">Accueil</a></li>
-                <li><a href="competences.html">Compétences</a></li>
-                <li><a href="projets.html">Projets</a></li>
-                <li><a href="veille.html" class="active">Veille</a></li>
-                <li><a href="contact.html">Contact</a></li>
-            </ul>
-        </nav>
+  <div id="auth-view" class="auth-wrapper">
+    <form id="login-form" class="auth-card">
+      <h1>Veille ZTA &mdash; Accès privé</h1>
+      <p>Connecte-toi avec ton compte Supabase pour trier et annoter les articles.</p>
+      <div class="field">
+        <label for="email">Adresse e-mail</label>
+        <input type="email" id="email" required autocomplete="username" />
+      </div>
+      <div class="field">
+        <label for="password">Mot de passe</label>
+        <input type="password" id="password" required autocomplete="current-password" />
+      </div>
+      <p id="auth-error" style="color:var(--danger);font-size:12px;margin-bottom:12px;"></p>
+      <button type="submit" class="primary" style="width:100%;justify-content:center;">Se connecter</button>
+    </form>
+  </div>
+
+  <div id="app-view" class="hidden">
+    <header class="topbar">
+      <div class="topbar-title">Veille Zero Trust &mdash; Présélection</div>
+      <div class="topbar-actions">
+        <button id="theme-toggle">Thème : Midnight Dark</button>
+        <button id="logout-btn">Déconnexion</button>
+      </div>
     </header>
 
-    <main class="page-section">
-        <div class="content-header">
-            <p class="eyebrow">Épreuve E6 • Veille Technologique</p>
-            <h1>Zero Trust Architecture (ZTA)</h1>
-            <p>Suivi de l'évolution des architectures Zero Trust et de leur déploiement au sein des infrastructures hybrides (on-premise et cloud).</p>
+    <main class="container">
+      <div class="tabs">
+        <button class="tab active" data-tab="a_trier">À trier <span class="count" id="count-a_trier">0</span></button>
+        <button class="tab" data-tab="preselectionne">Présélectionnés <span class="count" id="count-preselectionne">0</span></button>
+        <button class="tab" data-tab="ecarte">Écartés <span class="count" id="count-ecarte">0</span></button>
+      </div>
+
+      <div class="grid">
+        <div id="articles-list" class="list"></div>
+        <div id="article-detail" class="detail">
+          <p style="color:var(--text-muted);margin:0;">Sélectionne un article à gauche pour lire la synthèse et ajouter tes notes.</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const SUPABASE_CONFIG = {
+      url: "https://kcgzjosprmzuvzknoijw.supabase.co",
+      anonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtjZ3pqb3Nwcm16dXZ6a25vaWp3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUyOTQ0ODcsImV4cCI6MjExMDg3MDQ4N30.GpaPpFU38k-apeRSUUdwcYhaTn82zrI-1p99OBiR4Pg"
+    };
+
+    const sb = window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey);
+
+    let allArticles = [];
+    let currentTab = "a_trier";
+    let selectedId = null;
+
+    const root = document.documentElement;
+    const themeBtn = document.getElementById("theme-toggle");
+    function applyTheme(theme) {
+      root.setAttribute("data-theme", theme);
+      localStorage.setItem("zta_theme", theme);
+      themeBtn.textContent = theme === "dark" ? "Thème : Midnight Dark" : "Thème : Notion Style";
+    }
+    applyTheme(localStorage.getItem("zta_theme") || "dark");
+    themeBtn.addEventListener("click", () => {
+      applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+    });
+
+    const authView = document.getElementById("auth-view");
+    const appView = document.getElementById("app-view");
+    const authError = document.getElementById("auth-error");
+
+    async function checkSession() {
+      const { data: { session } } = await sb.auth.getSession();
+      if (session) {
+        authView.classList.add("hidden");
+        appView.classList.remove("hidden");
+        await loadArticles();
+      } else {
+        authView.classList.remove("hidden");
+        appView.classList.add("hidden");
+      }
+    }
+
+    document.getElementById("login-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      authError.textContent = "";
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+      const { error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) {
+        authError.textContent = "Identifiants invalides ou accès refusé.";
+      } else {
+        await checkSession();
+      }
+    });
+
+    document.getElementById("logout-btn").addEventListener("click", async () => {
+      await sb.auth.signOut();
+      await checkSession();
+    });
+
+    async function loadArticles() {
+      const { data, error } = await sb
+        .from("veille_articles")
+        .select("id, titre, source, url, score_final, tags, resume_fr, article_redige_md, notes_perso, etape_validation, analyzed_at")
+        .eq("statut", "pertinent")
+        .order("analyzed_at", { ascending: false })
+        .order("score_final", { ascending: false });
+
+      if (error) {
+        console.error(error);
+        return;
+      }
+      allArticles = (data || []).map(a => ({
+        ...a,
+        etape_validation: a.etape_validation || "a_trier"
+      }));
+      updateCounts();
+      renderList();
+    }
+
+    function updateCounts() {
+      const counts = { a_trier: 0, preselectionne: 0, ecarte: 0 };
+      allArticles.forEach(a => {
+        if (counts[a.etape_validation] !== undefined) counts[a.etape_validation]++;
+      });
+      document.getElementById("count-a_trier").textContent = counts.a_trier;
+      document.getElementById("count-preselectionne").textContent = counts.preselectionne;
+      document.getElementById("count-ecarte").textContent = counts.ecarte;
+    }
+
+    document.querySelectorAll(".tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentTab = btn.dataset.tab;
+        selectedId = null;
+        renderList();
+      });
+    });
+
+    function renderList() {
+      const listEl = document.getElementById("articles-list");
+      const filtered = allArticles.filter(a => a.etape_validation === currentTab);
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="card-item" style="cursor:default;color:var(--text-muted);font-size:13px;">Aucun article dans cette catégorie.</div>`;
+        document.getElementById("article-detail").innerHTML = `<p style="color:var(--text-muted);margin:0;">Aucun article sélectionné.</p>`;
+        return;
+      }
+
+      if (!selectedId || !filtered.some(a => a.id === selectedId)) {
+        selectedId = filtered[0].id;
+      }
+
+      listEl.innerHTML = filtered.map(art => {
+        const dateStr = art.analyzed_at ? new Date(art.analyzed_at).toLocaleDateString("fr-FR") : "";
+        const activeClass = art.id === selectedId ? "selected" : "";
+        return `
+          <div class="card-item ${activeClass}" onclick="selectArticle(${art.id})">
+            <div class="meta">
+              <span>${escapeHtml(art.source || "Source")} &bull; ${dateStr}</span>
+              <span><strong>${art.score_final || 0}/10</strong></span>
+            </div>
+            <div class="card-title">${escapeHtml(art.titre)}</div>
+            <div class="tags">${escapeHtml(art.tags || "")}</div>
+          </div>
+        `;
+      }).join("");
+
+      renderDetail(filtered.find(a => a.id === selectedId));
+    }
+
+    window.selectArticle = function(id) {
+      selectedId = id;
+      renderList();
+    };
+
+    function renderDetail(art) {
+      if (!art) return;
+      const detailEl = document.getElementById("article-detail");
+      const rawMd = art.article_redige_md || art.resume_fr || "_Rédaction en attente._";
+      const safeHtml = DOMPurify.sanitize(marked.parse(rawMd));
+
+      detailEl.innerHTML = `
+        <div class="detail-header">
+          <div class="meta">
+            <span>ID #${art.id} &bull; ${escapeHtml(art.source || "")} &bull; Tags : ${escapeHtml(art.tags || "Aucun")}</span>
+            <span>Score Nemotron : <strong>${art.score_final || 0}/10</strong></span>
+          </div>
+          <h2>${escapeHtml(art.titre)}</h2>
+          <div class="detail-links">
+            <a href="${escapeHtml(art.url)}" target="_blank" rel="noopener noreferrer">Ouvrir la source originale &rarr;</a>
+          </div>
         </div>
 
-        <section class="project-structure" aria-label="Méthodologie de veille">
-            <h2>Méthodologie &amp; Piliers d'analyse</h2>
-            <dl>
-                <dt>Problématique</dt>
-                <dd>Comment sécuriser les accès et limiter les mouvements latéraux dans un SI hybride face à l'obsolescence du modèle périmétrique traditionnel ?</dd>
+        <div class="markdown-body">${safeHtml}</div>
 
-                <dt>Piliers étudiés</dt>
-                <dd>Identité &amp; Accès (IAM / Entra ID), Réseau &amp; Micro-segmentation (ZTNA), Architecture &amp; Référentiels (NIST SP 800-207, ANSSI).</dd>
+        <div class="notes-box">
+          <label for="notes-input">Notes personnelles (Alternance SISR / Contexte infrastructure)</label>
+          <textarea id="notes-input" rows="4" placeholder="Ajoute ton analyse, le lien avec ton infrastructure ou tes pistes pour le portfolio...">${escapeHtml(art.notes_perso || "")}</textarea>
+        </div>
 
-                <dt>Collecte &amp; Tri</dt>
-                <dd>Agrégation de flux RSS spécialisés (CERT-FR, ANSSI, NIST, blogs techniques), pré-filtrage automatisé via n8n et analyse comparative mensuelle.</dd>
+        <div class="action-bar">
+          <div class="action-group">
+            <button class="primary" onclick="saveNote(${art.id})">Enregistrer la note</button>
+            <button onclick="copyMarkdown(${art.id})">Copier Markdown</button>
+            <span id="toast-msg" class="status-toast"></span>
+          </div>
+          <div class="action-group">
+            ${art.etape_validation !== "preselectionne" ? `<button class="ok" onclick="updateValidation(${art.id}, 'preselectionne')">Présélectionner</button>` : ""}
+            ${art.etape_validation !== "ecarte" ? `<button class="danger" onclick="updateValidation(${art.id}, 'ecarte')">Écarter</button>` : ""}
+            ${art.etape_validation !== "a_trier" ? `<button onclick="updateValidation(${art.id}, 'a_trier')">Remettre à trier</button>` : ""}
+          </div>
+        </div>
+      `;
+    }
 
-                <dt>Fréquence</dt>
-                <dd>Sélection hebdomadaire et publication d'une synthèse mensuelle approfondie mise en perspective avec mon contexte d'alternance.</dd>
-            </dl>
-        </section>
+    window.saveNote = async function(id) {
+      const notes = document.getElementById("notes-input").value;
+      const { error } = await sb.from("veille_articles").update({ notes_perso: notes }).eq("id", id);
+      if (!error) {
+        const item = allArticles.find(a => a.id === id);
+        if (item) item.notes_perso = notes;
+        showToast("Note enregistrée");
+      }
+    };
 
-        <section style="margin-top: 3.5rem;" aria-label="Articles publiés">
-            <h2>Sélection mensuelle d'articles</h2>
-            <p class="intro">Chaque mois, l'analyse la plus pertinente est retenue, synthétisée et reliée aux enjeux d'infrastructure rencontrés en entreprise.</p>
+    window.updateValidation = async function(id, nextStep) {
+      const notesInput = document.getElementById("notes-input");
+      const notes = notesInput ? notesInput.value : undefined;
+      const payload = { etape_validation: nextStep };
+      if (notes !== undefined) payload.notes_perso = notes;
 
-            <div class="projects-grid">
-                <!-- VEILLE_NEW_ARTICLE -->
-            </div>
-        </section>
-    </main>
+      const { error } = await sb.from("veille_articles").update(payload).eq("id", id);
+      if (!error) {
+        const item = allArticles.find(a => a.id === id);
+        if (item) {
+          item.etape_validation = nextStep;
+          if (notes !== undefined) item.notes_perso = notes;
+        }
+        updateCounts();
+        renderList();
+      }
+    };
 
-    <footer class="site-footer">
-        <p>© 2026 — Portfolio BTS SIO SISR</p>
-    </footer>
+    window.copyMarkdown = function(id) {
+      const art = allArticles.find(a => a.id === id);
+      if (!art) return;
+      const notes = document.getElementById("notes-input")?.value || art.notes_perso || "";
+      const fullText = `# ${art.titre}\n- **Source :** ${art.source} (${art.url})\n- **Score :** ${art.score_final}/10 | **Tags :** ${art.tags}\n\n${art.article_redige_md || ""}\n\n## Notes personnelles\n${notes}`;
+      navigator.clipboard.writeText(fullText);
+      showToast("Markdown copié");
+    };
 
+    function showToast(msg) {
+      const el = document.getElementById("toast-msg");
+      if (!el) return;
+      el.textContent = msg;
+      setTimeout(() => { el.textContent = ""; }, 2500);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    checkSession();
+  </script>
 </body>
 </html>
