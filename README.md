@@ -1,1 +1,1 @@
-https://github.com/Seiki0/portfolio-bts-sio.git
+https://github.com/Seiki0/portfolio-bts-sio
